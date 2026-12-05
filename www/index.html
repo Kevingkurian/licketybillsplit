@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff990a" />
+  <title>LicketyBillSplit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="appbar" class="appbar" hidden>
+    <button id="back" class="appbar-btn" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 id="view-title"></h1>
+    <div id="appbar-actions"></div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="view-home" class="view home" hidden>
+      <div class="hero">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="76" height="76">
+            <path d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#fff"/>
+            <path d="M22 20h20M22 28h20M22 36h12" stroke="#b35f00" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M44 32l-6 10h5l-3 9 8-12h-5l3-7z" fill="#ff990a"/>
+          </svg>
+        </div>
+        <h1 class="brand">LicketyBillSplit</h1>
+        <p class="tagline">Split the check fast. Everyone pays for what they ate.</p>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-main" data-go="#/split">
+          <span class="menu-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="menu-text"><strong>Split a Bill</strong><small id="home-draft-note">Snap the receipt and divide it up</small></span>
+          <span class="chev">›</span>
+        </button>
+        <div class="menu-row">
+          <button type="button" class="menu-tile" data-go="#/history">
+            <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <strong>History</strong>
+            <small id="home-history-count"></small>
+          </button>
+          <button type="button" class="menu-tile" data-go="#/people">
+            <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.5a3.2 3.2 0 010 6.2M18 13.8c1.8.6 3 2.4 3 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <strong>Saved People</strong>
+            <small id="home-people-count"></small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split a bill -->
+    <section id="view-split" class="view" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Receipt</h2></div>
+        <div id="receipt"></div>
+        <label class="field"><span>Bill name <span class="opt">(optional)</span></span>
+          <input id="bill-name" placeholder="e.g. Friday tacos" maxlength="40" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Who's eating?</h2></div>
+        <div class="people-cols">
+          <div class="col-bill">
+            <h3>On this bill</h3>
+            <ul id="bill-people" class="bill-people"></ul>
+            <form id="add-person" class="add-inline">
+              <input id="person-name" placeholder="Add a name" autocomplete="off" maxlength="30" />
+              <button type="submit" class="btn-round" aria-label="Add person">+</button>
+            </form>
+          </div>
+          <aside class="col-saved" aria-label="Saved people">
+            <h3>Saved</h3>
+            <ul id="saved-quick" class="saved-quick"></ul>
+          </aside>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>What was ordered?</h2></div>
+        <p class="hint">Tap names to choose who shared each plate. Shared plates are split evenly.</p>
+        <ul id="items" class="items"></ul>
+        <form id="add-item" class="add-item">
+          <input id="item-name" placeholder="Item" autocomplete="off" maxlength="40" />
+          <input id="item-price" placeholder="0.00" inputmode="decimal" class="price" />
+          <button type="submit" class="btn-round" aria-label="Add item">+</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Tax &amp; tip</h2></div>
+        <div class="tax-row">
+          <label class="field grow">Tax
+            <input id="tax-value" inputmode="decimal" placeholder="0.00" />
+          </label>
+          <div class="segmented" role="group" aria-label="Tax type">
+            <button type="button" data-tax-mode="amount">$</button>
+            <button type="button" data-tax-mode="percent">%</button>
+          </div>
+        </div>
+        <label class="toggle">
+          <input id="tip-pretax" type="checkbox" />
+          <span>Tip on the pre-tax amount</span>
+        </label>
+        <div class="tip-all">
+          <span>Set everyone to</span>
+          <div class="quick" id="tip-all"></div>
+        </div>
+        <ul id="tips" class="tips"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Who owes what</h2></div>
+        <div id="split-results"></div>
+      </div>
+      <div class="bottom-spacer"></div>
+    </section>
+
+    <!-- History -->
+    <section id="view-history" class="view" hidden>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <!-- One saved bill -->
+    <section id="view-bill" class="view" hidden>
+      <div id="bill-detail"></div>
+    </section>
+
+    <!-- Saved people -->
+    <section id="view-people" class="view" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Add someone</h2></div>
+        <form id="add-saved" class="add-saved">
+          <label class="field grow">Name
+            <input id="saved-name" autocomplete="off" maxlength="30" placeholder="Name" />
+          </label>
+          <label class="field tip-field">Tip %
+            <input id="saved-tip" inputmode="decimal" value="18" />
+          </label>
+          <button type="submit">Save</button>
+        </form>
+      </div>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+  </main>
+
+  <footer id="split-bar" class="split-bar" hidden>
+    <div><small>Grand total</small><strong id="bar-total">$0.00</strong></div>
+    <button id="save-bill" type="button">Save bill</button>
+  </footer>
+
+  <dialog id="modal" class="modal"></dialog>
+  <div id="lightbox" class="lightbox" hidden><img alt="Receipt" /></div>
+  <div id="toast" class="toast" hidden></div>
+  <input id="photo-input" type="file" accept="image/*" capture="environment" hidden />
+
+  <script src="split.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
