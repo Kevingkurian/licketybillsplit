@@ -1,4 +1,4 @@
-package com.billsplitter.app;
+package com.licketybillsplit.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

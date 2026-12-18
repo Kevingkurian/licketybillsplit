@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">LicketyBillSplit</string>
     <string name="title_activity_main">LicketyBillSplit</string>
-    <string name="package_name">com.billsplitter.app</string>
-    <string name="custom_url_scheme">com.billsplitter.app</string>
+    <string name="package_name">com.licketybillsplit.app</string>
+    <string name="custom_url_scheme">com.licketybillsplit.app</string>
 </resources>
